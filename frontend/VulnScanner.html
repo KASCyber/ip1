@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Important CVE Scanner</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/vulnscanner.js" defer></script>
+    <link rel="icon" type="image/png" href="/css/images/ip1-white.png">
+</head>
+
+<body>
+    <!-- Navigation Bar (copied from index.html) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/index.html" class="nav-logo">Security Testing Suite</a>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item dropdown">
+                    <a href="/index.html" class="nav-link">Domain Analysis</a>
+                    <div class="dropdown-menu">
+                        <a href="/frontend/HistoricalData.html">Historical Lookup</a>
+                        <a href="/frontend/VulnScanner.html" class="nav-link active">Vulnerability Scanner</a>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="WordpressTesting.html" class="nav-link">WordPress Testing</a>
+                    <!-- <div class="dropdown-menu">
+                        <a href="#">Security Scan</a>
+                        <a href="#">Plugin Analysis</a>
+                        <a href="#">Theme Check</a>
+                        <a href="#">Performance Test</a>
+                    </div> -->
+                </li>
+                <!-- <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Microsoft 365</a>
+                    <div class="dropdown-menu">
+                        <a href="#">Security Assessment</a>
+                        <a href="#">Compliance Check</a>
+                        <a href="#">User Analysis</a>
+                        <a href="#">Exchange Security</a>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Google Workspace</a>
+                    <div class="dropdown-menu">
+                        <a href="#">Security Review</a>
+                        <a href="#">Admin Console Audit</a>
+                        <a href="#">Drive Security</a>
+                        <a href="#">Gmail Security</a>
+                    </div>
+                </li> -->
+                <!-- <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Network Tools</a>
+                    <div class="dropdown-menu">
+                        <a href="#">Port Scanner</a>
+                        <a href="#">SSL/TLS Analyzer</a>
+                        <a href="#">DNS Lookup</a>
+                        <a href="#">IP Geolocation</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Reports</a>
+                </li> -->
+            </ul>
+            <div class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="header">
+        <div class="header-content">
+            <h1>Important CVE Scanner</h1>
+            <p>Scan your site for High security vulnerabilities</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <form onsubmit="startVulnAnalysis(); return false;">
+            <div class="input-group">
+                <input type="text" id="vuln-domain" placeholder="Enter domain (example.com)" required>
+                <button type="submit">🔍 Start Scanning</button>
+            </div>
+        </form>
+
+        <div class="status-indicator" id="vuln-status-indicator" style="display: none;">
+            <div class="dot processing" id="vuln-status-dot"></div>
+            <span class="status-text" id="vuln-status-text">Processing...</span>
+        </div>
+
+        <div class="loader" id="vuln-loader"></div>
+    </div>
+
+    <div class="container">
+        <div class="results-header">
+            <h2>Vulnerability Scanning Results</h2>
+        </div>
+        <div class="result-container" id="vuln-results">
+            <!-- Results will be injected here -->
+            <!-- <div class="result-section" id="vuln-summary-section" style="width: 100%;">
+                <div class="section-header">
+                    <h3>🛡️ Security Overview</h3>
+                    <span class="status-badge pending" id="vuln-summary-status">Waiting</span>
+                </div>
+                <div class="table-wrapper" id="vuln-summary-content">
+                    <div class="no-data">Enter a domain and click test to see security summary</div>
+                </div>
+            </div> -->
+            <!-- Pre-placed task sections will be added here by JavaScript -->
+        </div>
+    </div>
+    </div>
+</body>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Testing Suite - Domain Analysis</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon" type="image/png" href="/css/images/ip1-white.png">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo status-connecting" id="nav-logo">Security Testing Suite</a>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link active">Domain Analysis</a>
+                    <div class="dropdown-menu">
+                        <a href="/frontend/HistoricalData.html">Historical Lookup</a>
+                        <a href="/frontend/VulnScanner.html">Vulnerability Scanner</a>
+                    </div>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a href="/frontend/WordpressTesting.html" class="nav-link">WordPress Testing</a>
+                    <!-- <div class="dropdown-menu">
+                        <a href="#">Security Scan</a>
+                        <a href="#">Plugin Analysis</a>
+                        <a href="#">Theme Check</a>
+                        <a href="#">Performance Test</a>
+                    </div> -->
+                </li>
+
+                <!-- <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Microsoft 365</a>
+                    <div class="dropdown-menu">
+                        <a href="#">Security Assessment</a>
+                        <a href="#">Compliance Check</a>
+                        <a href="#">User Analysis</a>
+                        <a href="#">Exchange Security</a>
+                    </div>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Google Workspace</a>
+                    <div class="dropdown-menu">
+                        <a href="#">Security Review</a>
+                        <a href="#">Admin Console Audit</a>
+                        <a href="#">Drive Security</a>
+                        <a href="#">Gmail Security</a>
+                    </div>
+                </li> -->
+
+                <!-- <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Network Tools</a>
+                    <div class="dropdown-menu">
+                        <a href="#">Port Scanner</a>
+                        <a href="#">SSL/TLS Analyzer</a>
+                        <a href="#">DNS Lookup</a>
+                        <a href="#">IP Geolocation</a>
+                    </div>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Reports</a>
+                </li> -->
+            </ul>
+
+            <div class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="header">
+        <div class="header-content">
+            <h1>Domain Analysis Tool</h1>
+            <p>Comprehensive security analysis for any domain - DNS, SSL, headers, and more</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <form onsubmit="startAnalysis(); return false;">
+            <div class="input-group">
+                <input type="text" id="domain" placeholder="Enter domain (example.com)" required>
+                <button type="submit">🔍 Analyze Domain</button>
+            </div>
+        </form>
+
+        <div class="status-indicator" id="status-indicator" style="display: none;">
+            <div class="dot processing" id="status-dot"></div>
+            <span class="status-text" id="status-text">Processing...</span>
+        </div>
+
+        <!-- <div class="progress-bar-container" style="width: 100%; margin-top: 10px;">
+            <div class="progress-bar" id="progress-bar" style="width: 0%; height: 8px; background: #3498db; border-radius: 4px; transition: width 0.4s;"></div>
+        </div> -->
+
+        <div class="loader" id="loader"></div>
+    </div>
+
+    <div class="container">
+        <div class="results-header">
+            <h2>Analysis Results</h2>
+        </div>
+        <div class="result-container" id="results">
+            <!-- Security summary section -->
+            <div class="result-section" id="security-summary-section" style="width: 100%;">
+                <div class="section-header">
+                    <h3>🛡️ Security Overview</h3>
+                    <span class="status-badge pending" id="security-summary-status">Waiting</span>
+                </div>
+                <div class="table-wrapper" id="security-summary-content">
+                    <div class="no-data">Enter a domain and click analyze to see security summary</div>
+                </div>
+            </div>
+            <!-- Pre-placed task sections will be added here by JavaScript -->
+        </div>
+    </div>
+    <script src="/js/domainScan.js"></script>
+</body>
+
+</html>

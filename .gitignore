@@ -1,0 +1,9 @@
+# Ignore all pyc files and __pycache__ folders recursively
+__pycache__/
+*.py[cod]
+**/__pycache__/
+**/*.py[cod]
+# Ignore environment variable files
+env/
+migrations/*
+instance/*

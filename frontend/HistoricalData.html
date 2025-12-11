@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Testing Suite - Historical Data Analysis</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/historicalData.js" defer></script>
+    <link rel="icon" type="image/png" href="/css/images/ip1-white.png">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">Security Testing Suite</a>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item dropdown">
+                    <a href="/index.html" class="nav-link">Domain Analysis</a>
+                    <div class="dropdown-menu">
+                        <a href="#" class="nav-link active">Historical Lookup</a>
+                        <a href="/frontend/VulnScanner.html">Vulnerability Scanner</a>
+                    </div>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a href="WordpressTesting.html" class="nav-link">WordPress Testing</a>
+                    <!-- <div class="dropdown-menu">
+                        <a href="#">Security Scan</a>
+                        <a href="#">Plugin Analysis</a>
+                        <a href="#">Theme Check</a>
+                        <a href="#">Performance Test</a>
+                    </div> -->
+                </li>
+
+                <!-- <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Microsoft 365</a>
+                    <div class="dropdown-menu">
+                        <a href="#">Security Assessment</a>
+                        <a href="#">Compliance Check</a>
+                        <a href="#">User Analysis</a>
+                        <a href="#">Exchange Security</a>
+                    </div>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Google Workspace</a>
+                    <div class="dropdown-menu">
+                        <a href="#">Security Review</a>
+                        <a href="#">Admin Console Audit</a>
+                        <a href="#">Drive Security</a>
+                        <a href="#">Gmail Security</a>
+                    </div>
+                </li> -->
+            </ul>
+
+            <div class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="header">
+        <div class="header-content">
+            <h1>Historical Data Analysis Tool</h1>
+            <p>Analyze historical DNS records and WHOIS data changes over time</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <form onsubmit="startAnalysis(); return false;">
+            <div class="input-group">
+                <input type="text" id="domain" placeholder="Enter domain (example.com)" required>
+                <button type="submit">🔍 Analyze Historical Data</button>
+            </div>
+        </form>
+
+        <!-- Record Type Selection Checkboxes -->
+        <div class="checkbox-container"
+            style="margin: 20px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; background-color: #f9f9f9;">
+            <h3 style="margin-bottom: 15px; color: #333;">Select Historical Records to Analyze:</h3>
+            <div class="checkbox-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+                <label class="checkbox-item" style="display: flex; align-items: center; padding: 8px;">
+                    <input type="checkbox" id="check-a-record" checked
+                        style="margin-right: 8px; transform: scale(1.2);">
+                    <span>🌐 A Records</span>
+                </label>
+                <label class="checkbox-item" style="display: flex; align-items: center; padding: 8px;">
+                    <input type="checkbox" id="check-aaaa-record" checked
+                        style="margin-right: 8px; transform: scale(1.2);">
+                    <span>🌍 AAAA Records</span>
+                </label>
+                <label class="checkbox-item" style="display: flex; align-items: center; padding: 8px;">
+                    <input type="checkbox" id="check-mx-record" checked
+                        style="margin-right: 8px; transform: scale(1.2);">
+                    <span>📧 MX Records</span>
+                </label>
+                <label class="checkbox-item" style="display: flex; align-items: center; padding: 8px;">
+                    <input type="checkbox" id="check-ns-record" checked
+                        style="margin-right: 8px; transform: scale(1.2);">
+                    <span>🏷️ NS Records</span>
+                </label>
+                <label class="checkbox-item" style="display: flex; align-items: center; padding: 8px;">
+                    <input type="checkbox" id="check-whois-data" checked
+                        style="margin-right: 8px; transform: scale(1.2);">
+                    <span>ℹ️ Historical WHOIS Data</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="status-indicator" id="status-indicator" style="display: none;">
+            <div class="dot processing" id="status-dot"></div>
+            <span class="status-text" id="status-text">Processing...</span>
+        </div>
+
+        <div class="loader" id="loader"></div>
+    </div>
+
+    <div class="container">
+        <div class="results-header">
+            <h2>Historical Analysis Results</h2>
+        </div>
+        <div class="result-container" id="results">
+            <!-- Results will be populated here by JavaScript -->
+        </div>
+    </div>
+</body>
+
+</html>
